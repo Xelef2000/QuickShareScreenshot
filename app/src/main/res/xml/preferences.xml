@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Send behavior -->
+    <PreferenceCategory
+        android:title="@string/settings_send_behavior"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:key="auto_send_after_crop"
+            android:title="@string/auto_send_after_crop"
+            android:summary="@string/auto_send_after_crop_summary"
+            android:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="target_app"
+            android:title="@string/target_app"
+            android:summary="@string/target_app_chooser"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+    <!-- File handling -->
+    <PreferenceCategory
+        android:title="@string/settings_file_handling"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:key="delete_after_send"
+            android:title="@string/delete_after_send"
+            android:summary="@string/delete_after_send_summary"
+            android:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            android:key="delete_after_save"
+            android:title="@string/delete_after_save"
+            android:summary="@string/delete_after_save_summary"
+            android:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="save_folder"
+            android:title="@string/save_folder"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+    <!-- Screenshot -->
+    <PreferenceCategory
+        android:title="@string/settings_screenshot"
+        app:iconSpaceReserved="false">
+
+        <SeekBarPreference
+            android:key="capture_delay"
+            android:title="@string/capture_delay"
+            android:defaultValue="300"
+            app:min="100"
+            android:max="2000"
+            app:showSeekBarValue="true"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            android:key="image_format"
+            android:title="@string/image_format"
+            android:entries="@array/image_format_entries"
+            android:entryValues="@array/image_format_values"
+            android:defaultValue="PNG"
+            app:iconSpaceReserved="false" />
+
+        <SeekBarPreference
+            android:key="jpeg_quality"
+            android:title="@string/jpeg_quality"
+            android:defaultValue="90"
+            app:min="1"
+            android:max="100"
+            app:showSeekBarValue="true"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

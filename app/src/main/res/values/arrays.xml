@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="image_format_entries">
+        <item>@string/format_png</item>
+        <item>@string/format_jpeg</item>
+    </string-array>
+
+    <string-array name="image_format_values">
+        <item>PNG</item>
+        <item>JPEG</item>
+    </string-array>
+</resources>

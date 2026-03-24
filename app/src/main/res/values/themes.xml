@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base theme - E-ink optimized with high contrast, no animations -->
+    <style name="Theme.QuickShareScreenshot" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Primary colors - black and white for e-ink -->
+        <item name="colorPrimary">@android:color/black</item>
+        <item name="colorPrimaryDark">@android:color/black</item>
+        <item name="colorAccent">@android:color/black</item>
+
+        <!-- Background colors -->
+        <item name="android:colorBackground">@android:color/white</item>
+        <item name="android:windowBackground">@android:color/white</item>
+
+        <!-- Text colors -->
+        <item name="android:textColorPrimary">@android:color/black</item>
+        <item name="android:textColorSecondary">@android:color/darker_gray</item>
+
+        <!-- Disable all animations for e-ink -->
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowEnterAnimation">@null</item>
+        <item name="android:windowExitAnimation">@null</item>
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
+
+        <!-- Action bar styling -->
+        <item name="actionBarStyle">@style/Theme.QuickShareScreenshot.ActionBar</item>
+    </style>
+
+    <!-- Action bar style -->
+    <style name="Theme.QuickShareScreenshot.ActionBar" parent="Widget.AppCompat.ActionBar.Solid">
+        <item name="background">@android:color/white</item>
+        <item name="titleTextStyle">@style/Theme.QuickShareScreenshot.ActionBar.Title</item>
+    </style>
+
+    <style name="Theme.QuickShareScreenshot.ActionBar.Title" parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
+        <item name="android:textColor">@android:color/black</item>
+    </style>
+
+    <!-- Transparent theme for overlay activity -->
+    <style name="Theme.QuickShareScreenshot.Transparent" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+    </style>
+
+    <!-- Button styles for e-ink - large tap targets -->
+    <style name="Theme.QuickShareScreenshot.Button" parent="Widget.AppCompat.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textColor">@android:color/black</item>
+        <item name="android:background">@android:color/white</item>
+    </style>
+
+    <style name="Theme.QuickShareScreenshot.Button.Primary">
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:background">@android:color/black</item>
+    </style>
+
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path
+        name="pictures"
+        path="Pictures/QuickShare/" />
+    <cache-path
+        name="cache"
+        path="." />
+    <cache-path
+        name="captures"
+        path="captures/" />
+    <external-files-path
+        name="external_files"
+        path="." />
+</paths>
