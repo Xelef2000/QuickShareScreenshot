@@ -26,10 +26,8 @@
     <string name="target_app_chooser">Chooser dialog</string>
 
     <string name="settings_file_handling">File handling</string>
-    <string name="delete_after_send">Delete after send</string>
-    <string name="delete_after_send_summary">Delete temp screenshot file after a successful send</string>
-    <string name="delete_after_save">Delete after save</string>
-    <string name="delete_after_save_summary">Delete temp file after Save</string>
+    <string name="keep_last_images">Keep last images</string>
+    <string name="keep_last_images_summary">Keep %1$d recent temp images (0 = delete all on next run)</string>
     <string name="save_folder">Save folder</string>
     <string name="save_folder_default">/Pictures/QuickShare/</string>
 

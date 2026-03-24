@@ -26,8 +26,7 @@ Launch the app, drag to select the area you want, and send or save it instantly.
 |---------|-------------|
 | **Auto-send after crop** | Immediately send after drawing a selection |
 | **Target app** | Send directly to a specific app, or use the system chooser |
-| **Delete after send** | Remove the temp screenshot file after a successful send |
-| **Delete after save** | Remove the temp file after saving |
+| **Keep last images** | Number of recent temp images to keep (0--50, default 5). Old files are cleaned up on next launch so shared images aren't deleted before the receiving app can read them. |
 | **Save folder** | Where saved screenshots go (default: `/Pictures/QuickShare/`) |
 | **Capture delay** | Time between launch and capture (100--2000 ms) |
 | **Image format** | PNG (lossless) or JPEG (smaller files) |

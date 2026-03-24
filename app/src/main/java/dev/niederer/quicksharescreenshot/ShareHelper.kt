@@ -50,10 +50,6 @@ object ShareHelper {
                 context.startActivity(sendIntent)
             }
 
-            if (settings.deleteAfterSend) {
-                file.delete()
-            }
-
             true
         } catch (e: Exception) {
             e.printStackTrace()
@@ -85,10 +81,6 @@ object ShareHelper {
                 }
             }
 
-            if (settings.deleteAfterSave) {
-                sourceFile.delete()
-            }
-
             notifyMediaScanner(context, destFile)
 
             Toast.makeText(
@@ -105,10 +97,25 @@ object ShareHelper {
         }
     }
 
-    fun deleteTempFile(settings: SettingsManager) {
-        val tempFile = File(settings.tempFilePath)
-        if (tempFile.exists()) {
-            tempFile.delete()
+    /**
+     * Clean up old cropped files from the cache directory.
+     * Keeps the most recent [keepCount] files and deletes the rest.
+     * Called at app startup so the receiving app has had time to read shared files.
+     */
+    fun cleanupOldFiles(context: Context, keepCount: Int) {
+        val cacheDir = context.cacheDir
+        val croppedFiles = cacheDir.listFiles { file ->
+            file.name.startsWith("cropped_")
+        }?.sortedByDescending { it.lastModified() } ?: return
+
+        // Also clean capture temp files
+        val capturesDir = File(cacheDir, "captures")
+        val captureFiles = capturesDir.listFiles()?.sortedByDescending { it.lastModified() } ?: emptyList()
+
+        // Keep the newest keepCount cropped files, delete the rest
+        if (keepCount >= 0) {
+            croppedFiles.drop(keepCount).forEach { it.delete() }
+            captureFiles.drop(keepCount).forEach { it.delete() }
         }
     }
 

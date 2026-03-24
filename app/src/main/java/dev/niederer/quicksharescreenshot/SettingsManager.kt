@@ -19,8 +19,7 @@ class SettingsManager(context: Context) {
         private const val KEY_TARGET_APP_NAME = "target_app_name"
 
         // File handling
-        private const val KEY_DELETE_AFTER_SEND = "delete_after_send"
-        private const val KEY_DELETE_AFTER_SAVE = "delete_after_save"
+        private const val KEY_KEEP_LAST_IMAGES = "keep_last_images"
         private const val KEY_SAVE_FOLDER = "save_folder"
 
         // Screenshot
@@ -30,8 +29,7 @@ class SettingsManager(context: Context) {
 
         // Defaults
         private const val DEFAULT_AUTO_SEND = false
-        private const val DEFAULT_DELETE_AFTER_SEND = false
-        private const val DEFAULT_DELETE_AFTER_SAVE = false
+        private const val DEFAULT_KEEP_LAST_IMAGES = 5
         private const val DEFAULT_CAPTURE_DELAY = 300
         private const val DEFAULT_IMAGE_FORMAT = "PNG"
         private const val DEFAULT_JPEG_QUALITY = 90
@@ -63,13 +61,9 @@ class SettingsManager(context: Context) {
         set(value) = prefs.edit { putString(KEY_TARGET_APP_NAME, value) }
 
     // File handling
-    var deleteAfterSend: Boolean
-        get() = prefs.getBoolean(KEY_DELETE_AFTER_SEND, DEFAULT_DELETE_AFTER_SEND)
-        set(value) = prefs.edit { putBoolean(KEY_DELETE_AFTER_SEND, value) }
-
-    var deleteAfterSave: Boolean
-        get() = prefs.getBoolean(KEY_DELETE_AFTER_SAVE, DEFAULT_DELETE_AFTER_SAVE)
-        set(value) = prefs.edit { putBoolean(KEY_DELETE_AFTER_SAVE, value) }
+    var keepLastImages: Int
+        get() = prefs.getInt(KEY_KEEP_LAST_IMAGES, DEFAULT_KEEP_LAST_IMAGES)
+        set(value) = prefs.edit { putInt(KEY_KEEP_LAST_IMAGES, value.coerceIn(0, 50)) }
 
     var saveFolder: String
         get() = prefs.getString(KEY_SAVE_FOLDER, defaultSaveFolder) ?: defaultSaveFolder

@@ -52,20 +52,16 @@ class SettingsFragment : PreferenceFragmentCompat() {
             }
         }
 
-        // Delete after send
-        findPreference<SwitchPreferenceCompat>("delete_after_send")?.apply {
-            isChecked = settings.deleteAfterSend
-            setOnPreferenceChangeListener { _, newValue ->
-                settings.deleteAfterSend = newValue as Boolean
-                true
-            }
-        }
-
-        // Delete after save
-        findPreference<SwitchPreferenceCompat>("delete_after_save")?.apply {
-            isChecked = settings.deleteAfterSave
-            setOnPreferenceChangeListener { _, newValue ->
-                settings.deleteAfterSave = newValue as Boolean
+        // Keep last N images
+        findPreference<SeekBarPreference>("keep_last_images")?.apply {
+            min = 0
+            max = 50
+            value = settings.keepLastImages
+            summary = getString(R.string.keep_last_images_summary, settings.keepLastImages)
+            setOnPreferenceChangeListener { pref, newValue ->
+                val count = newValue as Int
+                settings.keepLastImages = count
+                pref.summary = getString(R.string.keep_last_images_summary, count)
                 true
             }
         }

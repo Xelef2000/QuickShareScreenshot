@@ -49,6 +49,9 @@ class CropActivity : AppCompatActivity() {
 
         settings = SettingsManager.getInstance(this)
 
+        // Clean up old temp files from previous runs, keeping the configured number
+        ShareHelper.cleanupOldFiles(this, settings.keepLastImages)
+
         originalImagePath = intent.getStringExtra(EXTRA_IMAGE_PATH)
 
         if (originalImagePath == null) {
@@ -102,7 +105,6 @@ class CropActivity : AppCompatActivity() {
         }
 
         closeButton.setOnClickListener {
-            deleteTempFiles()
             finish()
         }
     }
@@ -152,21 +154,8 @@ class CropActivity : AppCompatActivity() {
         pendingAction = PendingAction.NONE
     }
 
-    private fun deleteTempFiles() {
-        // Delete temp capture file
-        originalImagePath?.let { path ->
-            val file = File(path)
-            if (file.exists()) {
-                file.delete()
-            }
-        }
-        // Delete cropped files in cache
-        cacheDir.listFiles()?.filter { it.name.startsWith("cropped_") }?.forEach { it.delete() }
-    }
-
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        deleteTempFiles()
         super.onBackPressed()
     }
 }
